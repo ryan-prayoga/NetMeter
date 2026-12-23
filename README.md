@@ -1,0 +1,42 @@
+# NetMeter
+
+App menu bar macOS untuk memantau kecepatan internet dan pemakaian data per WiFi. Ditulis dengan Swift (AppKit dan SwiftUI), tanpa dependensi luar.
+
+## Fitur
+
+- Kecepatan live di menu bar: satu angka dengan panah ↓ atau ↑, mengikuti arah yang sedang dominan.
+- Pemakaian per hari, per bulan, dan total, dirinci per jaringan WiFi.
+- Tes speed dengan speedometer, hasil dalam Mbps atau MB/s.
+- Tampilan Liquid Glass.
+
+## Kebutuhan
+
+- macOS 26 atau lebih baru
+- Xcode dengan SDK macOS 26 atau lebih baru
+
+## Pasang
+
+```bash
+sh build.sh
+mkdir -p ~/Applications
+cp -R build/NetMeter.app ~/Applications/
+open ~/Applications/NetMeter.app
+```
+
+`build.sh` memakai sertifikat "Apple Development" kalau ada di Keychain. Kalau tidak ada, app ditandatangani ad-hoc dan izin Lokasi perlu diberikan lagi setiap habis build ulang.
+
+## Izin Lokasi
+
+macOS hanya memberikan nama WiFi ke app yang punya izin Lokasi. Tanpa izin itu, pemakaian tetap dihitung tapi masuk ke "WiFi (tanpa nama)".
+
+## Data
+
+- Riwayat pemakaian disimpan lokal di `~/Library/Application Support/NetMeter/usage.json`.
+- App hanya memakai internet saat tes speed dijalankan, lewat `networkQuality` bawaan macOS.
+- Yang dihitung adalah semua trafik di interface jaringan `en*`, termasuk trafik lokal di WiFi yang sama. Trafik selain WiFi masuk ke "Ethernet/USB".
+
+## Tes
+
+```bash
+./build/NetMeter.app/Contents/MacOS/NetMeter --selftest
+```
