@@ -40,3 +40,7 @@ macOS hanya memberikan nama WiFi ke app yang punya izin Lokasi. Tanpa izin itu, 
 ```bash
 ./build/NetMeter.app/Contents/MacOS/NetMeter --selftest
 ```
+
+## Lisensi
+
+[MIT](LICENSE)
