@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ikon-gelap.png">
+  <img src="docs/ikon.png" width="96" alt="Ikon NetMeter">
+</picture>
+
 # NetMeter
 
 App menu bar macOS untuk memantau kecepatan internet dan pemakaian data per WiFi. Ditulis dengan Swift (AppKit dan SwiftUI), tanpa dependensi luar.
