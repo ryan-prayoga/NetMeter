@@ -204,7 +204,12 @@ struct SpeedTestPage: View {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text("Tes Speed").font(.headline)
-                        Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        // a long network name is cut short; the time never is
+                        HStack(spacing: 0) {
+                            Text(caption).lineLimit(1)
+                            if let r = finished { Text(" · \(Self.when(r.date))").fixedSize() }
+                        }
+                        .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 0)
                     unitSwitch
@@ -301,12 +306,16 @@ struct SpeedTestPage: View {
         case .upload: return "Mengetes upload…"
         case .idle: break
         }
-        if test.failed { return "Gagal. Cek koneksi lalu coba lagi." }
-        guard let r = test.result else { return "Memakai kuota, makin kencang makin banyak" }
+        if test.failed { return "Gagal, cek koneksi" }
+        return test.result?.network ?? "Memakai kuota internet"
+    }
+
+    /// Only the time for a test from today, with the date for older ones.
+    private static func when(_ date: Date) -> String {
         let f = DateFormatter()
         f.locale = Locale(identifier: "id_ID")
-        f.dateFormat = "d MMM HH.mm"
-        return "\(r.network) · \(f.string(from: r.date))"
+        f.dateFormat = Calendar.current.isDateInToday(date) ? "HH.mm" : "d MMM HH.mm"
+        return f.string(from: date)
     }
 
     private func metric(_ title: String, _ icon: String, _ value: String?, _ unit: String, active: Bool) -> some View {
