@@ -2,6 +2,15 @@
 
 App menu bar macOS untuk memantau kecepatan internet dan pemakaian data per WiFi. Ditulis dengan Swift (AppKit dan SwiftUI), tanpa dependensi luar.
 
+<p>
+  <img src="docs/hari-ini.png" width="24%" alt="Pemakaian hari ini per jaringan">
+  <img src="docs/bulan-ini.png" width="24%" alt="Pemakaian bulan ini">
+  <img src="docs/tes-speed.png" width="24%" alt="Tes speed dengan speedometer">
+  <img src="docs/hasil-tes.png" width="24%" alt="Hasil tes speed">
+</p>
+
+<sub>Angka dan nama WiFi di gambar hanya contoh.</sub>
+
 ## Fitur
 
 - Kecepatan live di menu bar: satu angka dengan panah ↓ atau ↑, mengikuti arah yang sedang dominan.
