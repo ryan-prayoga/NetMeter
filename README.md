@@ -18,12 +18,19 @@ App menu bar macOS untuk memantau kecepatan internet dan pemakaian data per WiFi
 - Tes speed dengan speedometer, hasil dalam Mbps atau MB/s.
 - Tampilan Liquid Glass.
 
-## Kebutuhan
-
-- macOS 26 atau lebih baru
-- Xcode dengan SDK macOS 26 atau lebih baru
-
 ## Pasang
+
+Butuh macOS 26 atau lebih baru.
+
+1. Unduh `NetMeter-*.zip` dari [halaman rilis](https://github.com/ryan-prayoga/NetMeter/releases/latest), buka, lalu pindahkan **NetMeter** ke folder Applications.
+2. App ini belum dinotarisasi Apple, jadi macOS memblokirnya saat pertama dibuka. Buka sekali, lalu masuk ke **System Settings > Privacy & Security** dan klik **Open Anyway**.
+3. Izinkan akses Lokasi supaya nama WiFi terbaca.
+
+Setelah memasang versi baru, macOS bisa meminta izin Lokasi lagi.
+
+## Build sendiri
+
+Butuh Xcode dengan SDK macOS 26 atau lebih baru.
 
 ```bash
 sh build.sh
@@ -33,6 +40,8 @@ open ~/Applications/NetMeter.app
 ```
 
 `build.sh` memakai sertifikat "Apple Development" kalau ada di Keychain. Kalau tidak ada, app ditandatangani ad-hoc dan izin Lokasi perlu diberikan lagi setiap habis build ulang.
+
+Untuk membuat zip yang bisa dibagikan: `sh build.sh release`.
 
 ## Izin Lokasi
 
